@@ -213,6 +213,13 @@ Spotted a wrong record? Every bout page on
 [boxerbook.com](https://boxerbook.com/?utm_source=claude-skill) has a
 "report a discrepancy" link.
 
+## Guides and examples
+
+- [Boxerbook AI: tools and data for developers and agents](https://boxerbook.ai/developers/)
+- [Boxing MCP server: tools, example prompts, answers](https://boxerbook.ai/developers/boxing-mcp-server/)
+- [Boxing dataset for machine learning](https://boxerbook.ai/data/boxing-dataset/)
+- [Python examples](https://github.com/maxvotek/boxerbook-examples): model against market, pre-fight signals, implied probability
+
 ## Contributing
 
 Bad answers make the best issues: send the prompt and what Claude said. See
