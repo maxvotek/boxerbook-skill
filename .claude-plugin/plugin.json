@@ -1,7 +1,7 @@
 {
   "name": "boxing",
   "displayName": "Boxerbook Boxing",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Boxing answers grounded in Boxerbook: live records, fight nights, results, rankings, tale of the tape, win probability and market odds, and per-bout features for fight models, always cited. Bundles the Boxerbook remote MCP server and a boxing skill.",
   "author": {
     "name": "Boxerbook",

@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.2 — 2026-11-24 (prepared; not yet submitted)
+## 1.0.3 — 2026-12-11
+- The README image moved off the plugin branch (to `dev-tools`, linked by URL): the
+  directory policy refused 1.0.2 for an image the plugin does not need. The plugin
+  keeps only its icon.
+
+## 1.0.2 — 2026-11-24
 - Skill and plugin descriptions name the fight-model use case: per-bout features
   (weigh-ins, ages, layoffs, ratings), the Boxerbook win probability and the market
   odds consensus with its opening line; keywords for sports analytics, win

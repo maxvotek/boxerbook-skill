@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.png" alt="Boxing for Claude, powered by Boxerbook" width="100%">
+  <img src="https://raw.githubusercontent.com/maxvotek/boxerbook-skill/dev-tools/docs/assets/hero.png" alt="Boxing for Claude, powered by Boxerbook" width="100%">
 </p>
 
 <h1 align="center">Boxing for Claude</h1>
