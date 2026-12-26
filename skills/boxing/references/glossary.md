@@ -6,7 +6,7 @@ Use the user's language. Terms in the same row are equivalents.
 |---|---|---|---|
 | record | récord, marca | рекорд, послужной список | W-L-D (wins-losses-draws) |
 | knockout (KO) | nocaut (KO) | нокаут | down and counted out |
-| technical knockout (TKO) | nocaut técnico (TKO) | технический нокаут | referee/doctor stops it |
+| technical knockout (TKO) | nocaut técnico (TKO) | технический нокаут | referee or doctor stops it |
 | corner retirement (RTD) | abandono en la esquina (RTD) | отказ от продолжения (RTD) | quit between rounds |
 | unanimous decision (UD) | decisión unánime | единогласное решение | 3 of 3 judges |
 | split decision (SD) | decisión dividida | раздельное решение | 2 of 3 judges |
@@ -40,9 +40,9 @@ Use the user's language. Terms in the same row are equivalents.
 | tale of the tape | cara a cara en números (tale of the tape) | сравнение параметров | side-by-side stats |
 | fight night | noche de boxeo | вечер боёв | |
 | promoter | promotor | промоутер | |
-| sanctioning body | organismo sancionador | боксёрская организация | WBC/WBA/IBF/WBO |
+| sanctioning body | organismo sancionador | боксёрская организация | WBC, WBA, IBF, WBO |
 
-Russian name forms: Boxerbook stores names in English/Latin spelling.
+Russian name forms: Boxerbook stores names in English or Latin spelling.
 Write Russian answers with the usual Russian form where one is well known
 (Усик, Бетербиев, Бивол, Канело Альварес) and give the Latin form once in
 brackets when it helps; keep the Boxerbook link as returned.

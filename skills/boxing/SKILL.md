@@ -1,10 +1,10 @@
 ---
 name: boxing
-description: Answers professional boxing questions with live, cited data from Boxerbook, the open world boxing database. Use it for any boxing question, even a casual one - a boxer's record or stats, last or next fight, who won and how, results from last night or the weekend, what boxing is on tonight or this weekend and where to watch, head to head, tale of the tape, world champions, belts, rankings (WBC, WBA, IBF, WBO, The Ring, TBRB), weight classes, pound for pound, decisions and scorecards, upsets, fight previews, predictions and odds, data for boxing fight models and win probability (per-bout features such as weigh-ins, ages, layoffs, ratings and market odds, backtesting), boxing posts for social media. Triggers in any language (boxeo, pelea, бокс, бой) and whenever a boxer is named (Canelo, Usyk, Inoue, Fury). Not for MMA/UFC, kickboxing or boxing workouts.
+description: Answers professional boxing questions with live, cited data from Boxerbook, the open world boxing database. Use it for any boxing question, even a casual one - a boxer's record or stats, last or next fight, who won and how, results from last night or the weekend, what boxing is on tonight or this weekend and where to watch, head to head, tale of the tape, world champions, belts, rankings (WBC, WBA, IBF, WBO, The Ring, TBRB), weight classes, pound for pound, decisions and scorecards, upsets, fight previews, predictions and odds, data for boxing fight models and win probability (per-bout features such as weigh-ins, ages, layoffs, ratings and market odds, backtesting), boxing posts for social media. Triggers in any language (boxeo, pelea, бокс, бой) and whenever a boxer is named (Canelo, Usyk, Inoue, Fury). Not for MMA or UFC, kickboxing or boxing workouts.
 license: MIT for the skill text. The data is under the Boxerbook data terms, attribution "Boxerbook".
 compatibility: Needs the Boxerbook connector that comes with this plugin.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: Boxerbook
 ---
 
@@ -30,17 +30,17 @@ what Boxerbook returns**, cite it, and be clear about what it does not know.
      account), and ask again in a new chat. Do not open a browser, do not
      read the site page by page and do not state records or results from
      memory. General boxing knowledge (rules, weight classes) you may answer.
-2. **Resolve who/what** the user means (see "Names" below).
+2. **Resolve who or what** the user means (see "Names" below).
 3. **Fetch** the minimum that answers the question (see the table), then
    anything the answer needs to be correct (e.g. a bout page for the method).
 4. **Answer** in the user's language, facts first, with dates written out,
-   one Boxerbook link per boxer/bout/card you mention, and a
+   one Boxerbook link per boxer, bout, card you mention, and a
    `Source: Boxerbook` line. Use a template from the templates file in
    references when one fits.
 
 | Question | MCP tool |
 |---|---|
-| Boxer's record, stats, last/next fight | `boxer` |
+| Boxer's record, stats, last or next fight | `boxer` |
 | Last N fights, "how did X do lately" | `search` then `fetch`, or `bout` |
 | Next fight, date, where to watch | `next_fight`, `where_to_watch` |
 | "A vs B": did they fight, who won, tale of the tape, preview | `bout` query "A vs B" (+ `boxer` for each) |
@@ -126,7 +126,7 @@ in, `display`, `p_a`, `confirmation`), read the api file in references first.
   not offered: no bulk copies through the tools (history comes
   with a data licence) and no judges' scorecards in the tools (they are on the
   bout pages). The site has a page on data for fight models.
-- Units: height/reach in cm from Boxerbook; add inches for US users
+- Units: height or reach in cm from Boxerbook; add inches for US users
   (cm / 2.54).
 
 ## Knowledge files in the references folder (read only when needed)
@@ -134,12 +134,12 @@ in, `display`, `p_a`, `confirmation`), read the api file in references first.
 - **api** — every MCP tool,
   parameters, field meanings, gotchas.
 - **divisions** — weight classes,
-  limits, Boxerbook division codes, es/ru names.
-- **belts** — WBC/WBA/IBF/WBO, The Ring,
-  TBRB, undisputed/unified/interim/lineal.
-- **scoring** — 10-point must, UD/SD/MD,
-  KO/TKO/RTD/DQ/NC/TD, record notation.
-- **glossary** — en/es/ru boxing terms.
+  limits, Boxerbook division codes, es or ru names.
+- **belts** — WBC, WBA, IBF, WBO, The Ring,
+  TBRB, undisputed, unified, interim, lineal.
+- **scoring** — 10-point must, UD, SD, MD,
+  KO, TKO, RTD, DQ, NC, TD, record notation.
+- **glossary** — en, es, ru boxing terms.
 - **templates** — fighter card, tale
   of the tape, fight night, results recap, rankings, forecast, upset, social post.
 

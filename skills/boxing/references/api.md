@@ -12,8 +12,8 @@ Every answer carries cite (a ready source line) and url.
 |---|---|---|
 | search | query (a boxer, "A vs B", a division) | anything, when unsure which tool; returns document ids + urls |
 | fetch | the document id from a search hit | the full document behind a search hit, as Markdown |
-| search_boxers | q | name ambiguity: up to 20 boxers sharing a name/spelling, with country, division, record |
-| boxer | query (name, slug or id) | a boxer's card: record (W-L-D, KOs), division, stance, height, reach, birth year, nickname, next fight, last result, rating, record as favourite/underdog; other_matches when the name is shared |
+| search_boxers | q | name ambiguity: up to 20 boxers sharing a name or spelling, with country, division, record |
+| boxer | query (name, slug or id) | a boxer's card: record (W-L-D, KOs), division, stance, height, reach, birth year, nickname, next fight, last result, rating, record as favourite or underdog; other_matches when the name is shared |
 | next_fight | query | the next scheduled bout (date, start_utc, opponent, venue, broadcasters, forecast, market); with none, the last result instead |
 | bout | id, or query "Surname vs Surname" | one bout in full: records going in, result (winner, method, round, time), venue, card, broadcasters, sources, weigh-in, fight-week notes, forecast + signals, market. By names: their scheduled bout else their latest, plus head_to_head (all meetings, or "never fought" with both records and last fights) |
 | boxing_schedule | when: today or tonight or weekend or 30d; country (two-letter code); division; from_date, skip (paging) | "what boxing is on", fight night, cards with start times and broadcasters |
@@ -38,18 +38,18 @@ fights use bout with "A vs B", or search and then fetch on the boxer.
   say the record may be incomplete.
 - winner: a, b, draw, nc (no contest). result on a boxer's
   bouts list: W, L, D, NC from that boxer's side.
-- method: KO, TKO, RTD (corner retirement), UD/SD/MD (unanimous/split/
+- method: KO, TKO, RTD (corner retirement), UD, SD, MD (unanimous, split or
   majority decision), TD (technical decision), DQ, NC, PTS (points, older or
   single-referee bouts). round: the round it ended; for decisions the last
   scheduled round. Time: clock time in the round when known.
 - Judges' individual scorecards are **not** in Boxerbook. Never invent them.
 - display: the order to name the two boxers in (the better-known first);
   a, b, winner, p_a in the forecast, p_a in the market block keep their side-a meaning.
-- start_utc: the start of the whole card in UTC (e.g. 2026-10-31T21:00Z),
+- start_utc: the start of the whole card in UTC (e.g. 31 October 2026, 21:00 UTC),
   not of the main event. Main events usually start 2–4 hours later; say so.
   The date is the local date of the card.
 - status: scheduled, completed, cancelled, postponed … confirmation says
-  how the result/listing is confirmed: official (commission or sanctioning
+  how the result or listing is confirmed: official (commission or sanctioning
   body), reciprocal (several independent sources agree), single_source
   (one source only: say so if it matters). A provisional result is not yet
   confirmed.
@@ -59,12 +59,12 @@ fights use bout with "A vs B", or search and then fetch on the boxer.
   Side b has the rest. Both are information, never betting advice.
 - mu and rd: the Boxerbook rating (Glicko-style: mu means strength, rd means
   uncertainty; higher mu means stronger), division_rank, confidence 0–1.
-- market_record: wins/losses as betting favourite and underdog,
+- market_record: wins or losses as betting favourite and underdog,
   upsets_caused, upsets_suffered.
 - weighin: official weights in lb per side (missed: missed weight).
 - fight_week: notes read from fight-week videos (injury, replacement,
   weight, camp, layoff, background) with a quote and a timestamped YouTube link.
-- sources: where the result/listing came from (commissions, sanctioning
+- sources: where the result or listing came from (commissions, sanctioning
   bodies, broadcasters, press). Mention them for disputed or fresh results.
 - division codes: see the divisions file (other: not classified).
 - country: ISO 3166-1 alpha-2.

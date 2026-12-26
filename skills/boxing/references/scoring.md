@@ -3,7 +3,7 @@
 Use this to explain results Boxerbook returns. Boxerbook gives the method,
 the round and (sometimes) the time; it does **not** store the judges'
 individual scorecards. If asked for cards, say so, give the method
-(UD/SD/MD) and point to the bout page and its sources.
+(UD, SD, MD) and point to the bout page and its sources.
 
 ## The 10-point must system
 
@@ -47,7 +47,7 @@ round 7. For decisions `round` = the last round.
   W-L-D; Boxerbook lists them in the bout list.
 - "Undefeated" means no losses (draws allowed): 29-0-1 is undefeated.
   "Unbeaten" is the same; "perfect record" means no losses and no draws.
-- A "standing eight count" exists only in some amateur/regional rules.
+- A "standing eight count" exists only in some amateur or regional rules.
 - Rules vary by commission (three-knockdown rule, saved-by-the-bell, TD
   round): when it matters, say "under most commissions' rules".
 - Commissions (Nevada, California, Texas, BBBofC, JBC ...) license boxers,
