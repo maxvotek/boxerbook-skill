@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/maxvotek/boxerbook-skill/dev-tools/docs/assets/hero.png" alt="Boxing for Claude, powered by Boxerbook" width="100%">
-</p>
-
 <h1 align="center">Boxing for Claude</h1>
 
 <p align="center">
@@ -10,14 +6,7 @@
   looked up in <a href="https://boxerbook.com/?utm_source=claude-skill">Boxerbook</a> (the open world boxing database) and linked in every answer.
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue"></a>
-  <a href="https://boxerbook.com/terms#data"><img alt="Data: Boxerbook terms" src="https://img.shields.io/badge/data-Boxerbook%20terms-brightgreen"></a>
-  <a href="https://agentskills.io/specification"><img alt="Agent Skills standard" src="https://img.shields.io/badge/Agent%20Skills-standard-8A2BE2"></a>
-  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757">
-  <img alt="Remote MCP" src="https://img.shields.io/badge/MCP-remote%2C%20no%20key-555">
-  <a href="https://github.com/maxvotek/boxerbook-skill/blob/dev-tools/evals/RESULTS.md"><img alt="Evals" src="https://img.shields.io/badge/evals-30%2F30%20pass-success"></a>
-</p>
+Code: [MIT](LICENSE) · Data: [Boxerbook terms](https://boxerbook.com/terms#data) · Remote MCP server, no key
 
 ```text
 /plugin marketplace add maxvotek/boxerbook-skill
