@@ -4,7 +4,7 @@ description: Answers professional boxing questions with live, cited data from Bo
 license: MIT (skill text). Boxerbook data is under the Boxerbook data terms (https://boxerbook.com/terms#data), attribution "Boxerbook".
 compatibility: Needs the Boxerbook MCP server (https://mcp.boxerbook.com/mcp) or network access to boxerbook.com.
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
   author: Boxerbook
   homepage: https://boxerbook.com
 ---
