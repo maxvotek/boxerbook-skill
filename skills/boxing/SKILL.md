@@ -4,7 +4,7 @@ description: Answers professional boxing questions with live, cited data from Bo
 license: MIT (skill text). Boxerbook data is under the Boxerbook data terms (https://boxerbook.com/terms#data), attribution "Boxerbook".
 compatibility: Needs the Boxerbook MCP server (https://mcp.boxerbook.com/mcp) or network access to boxerbook.com.
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
   author: Boxerbook
   homepage: https://boxerbook.com
 ---
@@ -23,9 +23,15 @@ what Boxerbook returns**, cite it, and be clear about what it does not know.
    - Boxerbook MCP tools available (names like `boxer`, `bout`,
      `boxing_schedule`, often prefixed `mcp__...boxerbook__`) → use them, with
      `lang` = the user's language (`en`, `es`, `ru`, `ja`; else `en`).
-   - You can fetch URLs or run code with network access →
-     `https://boxerbook.com/v1/...` (JSON, no key). The path for
+   - No such tools, but the app can load or search for more tools → look for the
+     Boxerbook ones there first.
+   - Still none → the Boxerbook connector that comes with this plugin is probably
+     not connected. Say so in one line in the user's language: open Plugins, then
+     Boxerbook Boxing, and press Connect next to boxerbook (no account needed).
+     Then answer this question through a plain web fetch of
+     `https://boxerbook.com/v1/...` (JSON, no key) if you have one. The path for
      each question is in the table below; notes in [references/api.md](references/api.md) section 2.
+     Do not open a visual browser for this data: it is slow and shows raw JSON.
    - None of these → say you cannot reach Boxerbook right now, answer only
      general boxing knowledge (rules, divisions) and send the user to
      https://boxerbook.com. Do not state records or results from memory.
