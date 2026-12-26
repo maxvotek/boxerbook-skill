@@ -4,7 +4,7 @@ description: Answers professional boxing questions with live, cited data from Bo
 license: MIT (skill text). Boxerbook data is under the Boxerbook data terms (https://boxerbook.com/terms#data), attribution "Boxerbook".
 compatibility: Needs the Boxerbook MCP server (https://mcp.boxerbook.com/mcp) or network access to boxerbook.com.
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
   author: Boxerbook
   homepage: https://boxerbook.com
 ---
@@ -24,8 +24,8 @@ what Boxerbook returns**, cite it, and be clear about what it does not know.
      `boxing_schedule`, often prefixed `mcp__...boxerbook__`) → use them, with
      `lang` = the user's language (`en`, `es`, `ru`, `ja`; else `en`).
    - You can fetch URLs or run code with network access →
-     `https://boxerbook.com/v1/...` (JSON, no key). Recipes for
-     each question: [references/api.md](references/api.md) section 3.
+     `https://boxerbook.com/v1/...` (JSON, no key). The path for
+     each question is in the table below; notes in [references/api.md](references/api.md) section 2.
    - None of these → say you cannot reach Boxerbook right now, answer only
      general boxing knowledge (rules, divisions) and send the user to
      https://boxerbook.com. Do not state records or results from memory.
