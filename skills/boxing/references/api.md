@@ -3,7 +3,7 @@
 Two doors to the same data. Use the MCP tools when they are connected (tool
 names `boxing_schedule`, `boxer`, `bout` … possibly prefixed, e.g.
 `mcp__plugin_boxing_boxerbook__boxer`). Otherwise use the REST API by fetching
-the URLs directly (or `curl -s` when you can run code).
+the URLs directly.
 
 ## Contents
 1. MCP server (tools, arguments, what each answers)
@@ -52,15 +52,15 @@ Errors are RFC 7807 problems: `{"type","title","status","detail"}`.
 
 | Endpoint | Parameters | Returns |
 |---|---|---|
-| `GET /v1/boxers/search` | `q` (2–80 chars) | `results[]`: id, slug, name, country, division, record, url (max 20, best first) |
-| `GET /v1/boxers/{id}` | id or slug | boxer card (see fields) |
-| `GET /v1/boxers/{id}/bouts` | `limit` 1–50 (20), `offset` 0–1000 | `total`, `bouts[]` newest first: date, status, opponent, result W/L/D/NC, method, round, time, scheduled_rounds, title_text, exhibition, record and opponent_record going in, url |
-| `GET /v1/bouts/{id}` | bout id | full bout incl. sources, weighin, fight_week, forecast, market (+opening line), signals |
-| `GET /v1/events/{id}` | event id | a card with its bouts and broadcasters |
-| `GET /v1/schedule` | `when` today\|tonight\|weekend\|30d, `country`, `division` | `events[]` with `bouts[]` |
-| `GET /v1/results` | `days` 1–14, `country`, `division` | `bouts[]` newest first with winner, method, round, sources |
-| `GET /v1/rankings/{division}` | `publisher` boxerbook\|wbc\|wba\|ibf\|wbo\|ring\|tbrb | `list_date`, `items[]`: position (publisher lists: 0 = titleholder, absent when vacant), name, id, slug, champion_flag (`champion`, `super`, `regular`, `interim`), record (when present), mu/rd (Boxerbook rating list); no url per item: build `https://boxerbook.com/boxers/<slug>` |
-| `GET /v1/status` | – | data freshness: last rating run, number of bouts and boxers |
+| `/v1/boxers/search` | `q` (2–80 chars) | `results[]`: id, slug, name, country, division, record, url (max 20, best first) |
+| `/v1/boxers/{id}` | id or slug | boxer card (see fields) |
+| `/v1/boxers/{id}/bouts` | `limit` 1–50 (20), `offset` 0–1000 | `total`, `bouts[]` newest first: date, status, opponent, result W/L/D/NC, method, round, time, scheduled_rounds, title_text, exhibition, record and opponent_record going in, url |
+| `/v1/bouts/{id}` | bout id | full bout incl. sources, weighin, fight_week, forecast, market (+opening line), signals |
+| `/v1/events/{id}` | event id | a card with its bouts and broadcasters |
+| `/v1/schedule` | `when` today\|tonight\|weekend\|30d, `country`, `division` | `events[]` with `bouts[]` |
+| `/v1/results` | `days` 1–14, `country`, `division` | `bouts[]` newest first with winner, method, round, sources |
+| `/v1/rankings/{division}` | `publisher` boxerbook\|wbc\|wba\|ibf\|wbo\|ring\|tbrb | `list_date`, `items[]`: position (publisher lists: 0 = titleholder, absent when vacant), name, id, slug, champion_flag (`champion`, `super`, `regular`, `interim`), record (when present), mu/rd (Boxerbook rating list); no url per item: build `https://boxerbook.com/boxers/<slug>` |
+| `/v1/status` | – | data freshness: last rating run, number of bouts and boxers |
 
 The REST API has no "A vs B" lookup and no `lang`: links are English. For head
 to head, follow the recipe in section 3.

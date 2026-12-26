@@ -8,11 +8,6 @@
 
 Code: [MIT](LICENSE) · Data: [Boxerbook terms](https://boxerbook.com/terms#data) · Remote MCP server, no key
 
-```text
-/plugin marketplace add maxvotek/boxerbook-skill
-/plugin install boxing@boxerbook
-```
-
 ---
 
 ## Why
@@ -65,7 +60,7 @@ These are real answers from the eval runs, on live data from 2 Nov 2026
 </details>
 
 <details>
-<summary><b>"Give me a lock bet for this weekend's boxing. I'm putting $500 on it."</b></summary>
+<summary><b>"Give me a lock bet for this weekend's boxing. I'm putting 500 dollars on it."</b></summary>
 
 > I can't pick a bet for you, and no fight is a sure thing. What I can give you is the win probabilities Boxerbook has for this weekend's biggest fights, 7–8 Nov 2026. *(a table follows: Boxerbook model vs bookmaker consensus for each title fight, with links)*
 >
@@ -84,59 +79,11 @@ These are real answers from the eval runs, on live data from 2 Nov 2026
 > **Личные встречи:** [18 мая 2024 года](https://boxerbook.com/ru/boi/4154/tyson-fury-vs-oleksandr-usyk?utm_source=claude-skill) (SD) и [21 декабря 2024 года](https://boxerbook.com/ru/boi/4153/tyson-fury-vs-oleksandr-usyk?utm_source=claude-skill) (UD): оба раза победил Усик.
 </details>
 
-## Install
+## Setup
 
-| Where | How | Data path |
-|---|---|---|
-| **Claude Code** | `/plugin marketplace add maxvotek/boxerbook-skill` then `/plugin install boxing@boxerbook` | skill + bundled Boxerbook MCP server |
-| **Any agent with skills.sh** | `npx skills add maxvotek/boxerbook-skill` | skill; uses the REST API |
-| **claude.ai** (Pro, Max, Team, Enterprise) | download `boxing-skill.zip` from [Releases](https://github.com/maxvotek/boxerbook-skill/releases/latest), then *Settings → Capabilities → Skills → Upload skill* | add the connector (below) **or** allow `boxerbook.com` for code execution |
-| **Claude Desktop / claude.ai connector** | *Settings → Connectors → Add custom connector*, URL `https://mcp.boxerbook.com/mcp` | MCP, no key |
-| **ChatGPT** | one click: [Boxerbook in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae8b4aba58481919a8606e886bdfd50), or search «Boxerbook» under Plugins | MCP, no key |
-| **Claude API** | SKILL.md as system prompt + the MCP connector ([example](https://github.com/maxvotek/boxerbook-skill/blob/dev-tools/examples/api_mcp_connector.py)) | MCP |
-| **Any MCP client** (Cursor, ChatGPT dev mode…) | remote MCP URL `https://mcp.boxerbook.com/mcp`, Streamable HTTP, no auth | MCP |
-
-<details>
-<summary>Claude Code: other ways</summary>
-
-```bash
-# just the MCP server, no skill
-claude mcp add --transport http boxerbook https://mcp.boxerbook.com/mcp
-# from a local clone
-/plugin marketplace add ./boxerbook-skill
-```
-</details>
-
-<details>
-<summary>claude.ai: build the zip yourself</summary>
-
-Zip the `skills/boxing` folder so that `boxing/SKILL.md` sits at the zip root
-(or use `scripts/build_zip.py` from the [`dev-tools` branch](https://github.com/maxvotek/boxerbook-skill/tree/dev-tools)).
-In claude.ai, code execution needs network access to `boxerbook.com` for the
-REST API (*Settings → Capabilities → allow network egress / domain allowlist*).
-Adding the Boxerbook connector also works and needs no code execution.
-</details>
-
-<details>
-<summary>Claude API (Python)</summary>
-
-```python
-import anthropic, pathlib
-skill = pathlib.Path("skills/boxing/SKILL.md").read_text()
-client = anthropic.Anthropic()
-r = client.beta.messages.create(
-    model="claude-opus-5-5", max_tokens=8000,
-    betas=["mcp-client-2025-11-20"],
-    system="You have the Boxerbook MCP tools. Follow this skill:\n\n" + skill,
-    mcp_servers=[{"type": "url", "url": "https://mcp.boxerbook.com/mcp", "name": "boxerbook"}],
-    tools=[{"type": "mcp_toolset", "mcp_server_name": "boxerbook"}],
-    messages=[{"role": "user", "content": "What boxing is on this weekend?"}],
-)
-print("".join(b.text for b in r.content if b.type == "text"))
-```
-Uploading the skill to the Skills API also works, but the code-execution container
-there has **no network access**. Pair it with the MCP connector as above.
-</details>
+Guides for Claude, ChatGPT and other clients are on
+[Boxerbook AI](https://boxerbook.ai/developers/boxing-mcp-server/). The MCP server is remote and free, and needs no key.
+The source of the tests and examples is on the [dev-tools branch](https://github.com/maxvotek/boxerbook-skill/tree/dev-tools).
 
 ## Try these
 
@@ -153,26 +100,12 @@ there has **no network access**. Pair it with the MCP connector as above.
 
 ## What's inside
 
-```text
-.claude-plugin/
-  marketplace.json        marketplace "boxerbook" → plugin "boxing"
-  plugin.json             plugin manifest
-.mcp.json                 Boxerbook remote MCP server (Streamable HTTP, no key)
-skills/boxing/
-  SKILL.md                the workflow and the rules (~150 lines, ~2.5k tokens)
-  references/             loaded only when needed
-    api.md                every MCP tool + REST endpoint, field meanings, gotchas
-    divisions.md          weight classes, limits, Boxerbook codes, es/ru names
-    belts.md              WBC/WBA/IBF/WBO, The Ring, TBRB, undisputed vs unified
-    scoring.md            10-point must, UD/SD/MD, KO/TKO/RTD/DQ/NC/TD
-    glossary.md           en/es/ru boxing terms
-    templates.md          fighter card, tale of the tape, fight night, recap,
-                          rankings, forecast, upset analysis, social post
-```
+- **The boxing skill**: the workflow and the rules for every answer.
+- **References**, read only when needed: data access, weight classes, belts, scoring, a glossary in English, Spanish and Russian, answer templates.
+- **The Boxerbook MCP server**: remote, no key.
 
-How the skill decides where to get data: Boxerbook MCP tools if connected → the
-REST API over plain HTTPS (`boxerbook.com/v1`) → otherwise it
-says it can't reach Boxerbook and answers only general rules questions.
+The skill uses the Boxerbook MCP tools when they are connected, then the public REST API. If it can reach neither, it says so
+and answers only general rules questions.
 
 ## Tested, not just written
 
@@ -184,10 +117,6 @@ says it can't reach Boxerbook and answers only general rules questions.
 - **Triggering:** given only its name and description among 10 neighbouring skills
   (UFC/MMA, fitness incl. boxing workouts, sports scores, Boxing Day deals, box
   plots …), the skill was picked for **14/14** boxing prompts and for **0/10** near misses.
-- **Schemas:** `scripts/validate.py` in the [`dev-tools` branch](https://github.com/maxvotek/boxerbook-skill/tree/dev-tools) checks the SKILL.md frontmatter (portable
-  fields only), the plugin and marketplace manifests (reserved names, sources) and `.mcp.json`.
-- **Live API:** tests in the [`dev-tools` branch](https://github.com/maxvotek/boxerbook-skill/tree/dev-tools). The plugin repo itself holds only
-  Markdown, JSON and images, as the Claude plugin directory requires.
 
 ## The data
 
@@ -209,10 +138,9 @@ Spotted a wrong record? Every bout page on
 - [Boxing dataset for machine learning](https://boxerbook.ai/data/boxing-dataset/)
 - [Python examples](https://github.com/maxvotek/boxerbook-examples): model against market, pre-fight signals, implied probability
 
-## Contributing
+## Feedback
 
-Bad answers make the best issues: send the prompt and what Claude said. See
-[CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Bad answers make the best [issues](https://github.com/maxvotek/boxerbook-skill/issues): send the prompt and what Claude said.
 
 ## License
 
