@@ -33,7 +33,7 @@ individual scorecards. If asked for cards, say so, give the method
 | TKO | Technical knockout | the referee (or the ringside doctor) stops the bout; in some jurisdictions also three knockdowns in a round |
 | RTD | Retired | the boxer or his corner quits between rounds (scored as a TKO in many records) |
 | DQ | Disqualification | the referee disqualifies a boxer for repeated or flagrant fouls |
-| NC | No contest | the result is void: accidental foul too early to go to the cards, or a result overturned (e.g. a failed drug test) |
+| No contest | | the result is void: accidental foul too early to go to the cards, or a result overturned (e.g. a failed drug test) |
 | Technical draw | | accidental foul stoppage before the scorecards count |
 
 Round and time: `round: 7, time: "2:13"` = stopped 2 minutes 13 seconds into

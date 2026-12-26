@@ -4,7 +4,7 @@ description: Answers professional boxing questions with live, cited data from Bo
 license: MIT for the skill text. The data is under the Boxerbook data terms, attribution "Boxerbook".
 compatibility: Needs the Boxerbook connector that comes with this plugin.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   author: Boxerbook
 ---
 
@@ -31,7 +31,7 @@ what Boxerbook returns**, cite it, and be clear about what it does not know.
      read the site page by page and do not state records or results from
      memory. General boxing knowledge (rules, weight classes) you may answer.
 2. **Resolve who or what** the user means (see "Names" below).
-3. **Fetch** the minimum that answers the question (see the table), then
+3. **Look up** the minimum that answers the question (see the table), then
    anything the answer needs to be correct (e.g. a bout page for the method).
 4. **Answer** in the user's language, facts first, with dates written out,
    one Boxerbook link per boxer, bout, card you mention, and a
@@ -41,7 +41,7 @@ what Boxerbook returns**, cite it, and be clear about what it does not know.
 | Question | MCP tool |
 |---|---|
 | Boxer's record, stats, last or next fight | `boxer` |
-| Last N fights, "how did X do lately" | `search` then `fetch`, or `bout` |
+| Last N fights, "how did X do lately" | `search` then the document tool, or `bout` |
 | Next fight, date, where to watch | `next_fight`, `where_to_watch` |
 | "A vs B": did they fight, who won, tale of the tape, preview | `bout` query "A vs B" (+ `boxer` for each) |
 | What's on tonight / this weekend | `boxing_schedule` |
@@ -62,7 +62,7 @@ in, `display`, `p_a`, `confirmation`), read the api file in references first.
    that" and do not fill the gap from memory. This includes "harmless"
    background: no states or cities added to a venue, no family ties ("twin
    brothers"), no full or native names, no belts you think someone held, no
-   fights you did not fetch, no city for a venue that came without one
+   fights you did not look up, no city for a venue that came without one
    (Korakuen Hall stays "Korakuen Hall, Japan"). Quote `title_text` as
    written; don't work out which belt belonged to which boxer. Write names
    and places as returned (or in the user's script). **Totals too:** never
@@ -138,7 +138,7 @@ in, `display`, `p_a`, `confirmation`), read the api file in references first.
 - **belts** — WBC, WBA, IBF, WBO, The Ring,
   TBRB, undisputed, unified, interim, lineal.
 - **scoring** — 10-point must, UD, SD, MD,
-  KO, TKO, RTD, DQ, NC, TD, record notation.
+  KO, TKO, RTD, DQ, TD, record notation.
 - **glossary** — en, es, ru boxing terms.
 - **templates** — fighter card, tale
   of the tape, fight night, results recap, rankings, forecast, upset, social post.

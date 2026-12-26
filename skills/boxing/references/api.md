@@ -11,7 +11,7 @@ Every answer carries cite (a ready source line) and url.
 | Tool | Arguments | Use it for |
 |---|---|---|
 | search | query (a boxer, "A vs B", a division) | anything, when unsure which tool; returns document ids + urls |
-| fetch | the document id from a search hit | the full document behind a search hit, as Markdown |
+| the document tool (its name is the usual word for getting something) | the document id from a search hit | the full document behind a search hit, as Markdown |
 | search_boxers | q | name ambiguity: up to 20 boxers sharing a name or spelling, with country, division, record |
 | boxer | query (name, slug or id) | a boxer's card: record (W-L-D, KOs), division, stance, height, reach, birth year, nickname, next fight, last result, rating, record as favourite or underdog; other_matches when the name is shared |
 | next_fight | query | the next scheduled bout (date, start_utc, opponent, venue, broadcasters, forecast, market); with none, the last result instead |
@@ -25,7 +25,7 @@ Paging: schedule and results return at most 60 bouts, whole days first. When
 next_arguments is present, call again with those arguments for the rest.
 
 Fight history: the MCP boxer card has only last_result; for the last N
-fights use bout with "A vs B", or search and then fetch on the boxer.
+fights use bout with "A vs B", or search and then the document tool.
 
 ## 2. Fields and how to read them
 
@@ -36,10 +36,10 @@ fights use bout with "A vs B", or search and then fetch on the boxer.
 - record_source: bouts (counted from Boxerbook's bout list) or wikidata.
   bouts_without_result above 0 means some completed bouts lack a result yet:
   say the record may be incomplete.
-- winner: a, b, draw, nc (no contest). result on a boxer's
-  bouts list: W, L, D, NC from that boxer's side.
+- winner: a, b, draw or no contest. result on a boxer's
+  bouts list: W, L, D or no contest from that boxer's side.
 - method: KO, TKO, RTD (corner retirement), UD, SD, MD (unanimous, split or
-  majority decision), TD (technical decision), DQ, NC, PTS (points, older or
+  majority decision), TD (technical decision), DQ, no contest, PTS (points, older or
   single-referee bouts). round: the round it ended; for decisions the last
   scheduled round. Time: clock time in the round when known.
 - Judges' individual scorecards are **not** in Boxerbook. Never invent them.

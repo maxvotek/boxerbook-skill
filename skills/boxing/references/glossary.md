@@ -12,7 +12,7 @@ Use the user's language. Terms in the same row are equivalents.
 | split decision (SD) | decisión dividida | раздельное решение | 2 of 3 judges |
 | majority decision (MD) | decisión mayoritaria | решение большинства | 2 judges + 1 draw |
 | draw | empate | ничья | no winner |
-| no contest (NC) | sin decisión / no contest | бой признан несостоявшимся | void result |
+| no contest | sin decisión / no contest | бой признан несостоявшимся | void result |
 | disqualification (DQ) | descalificación | дисквалификация | foul |
 | knockdown | caída, derribo | нокдаун | down, then beats the count |
 | scorecard | tarjeta de puntuación | судейская записка | a judge's scores |
