@@ -1,12 +1,11 @@
 ---
 name: boxing
-description: Answers professional boxing questions with live, cited data from Boxerbook (boxerbook.com), the open world boxing database. Use it for any boxing question, even a casual one - a boxer's record or stats, last or next fight, who won and how, results from last night or the weekend, what boxing is on tonight or this weekend and where to watch, head to head, tale of the tape, world champions, belts, rankings (WBC, WBA, IBF, WBO, The Ring, TBRB), weight classes, pound for pound, decisions and scorecards, upsets, fight previews, predictions and odds, data for boxing fight models and win probability (per-bout features such as weigh-ins, ages, layoffs, ratings and market odds, backtesting), boxing posts for social media. Triggers in any language (boxeo, pelea, бокс, бой) and whenever a boxer is named (Canelo, Usyk, Inoue, Fury). Not for MMA/UFC, kickboxing or boxing workouts.
-license: MIT (skill text). Boxerbook data is under the Boxerbook data terms (https://boxerbook.com/terms#data), attribution "Boxerbook".
-compatibility: Needs the Boxerbook MCP server (https://mcp.boxerbook.com/mcp) or network access to boxerbook.com.
+description: Answers professional boxing questions with live, cited data from Boxerbook, the open world boxing database. Use it for any boxing question, even a casual one - a boxer's record or stats, last or next fight, who won and how, results from last night or the weekend, what boxing is on tonight or this weekend and where to watch, head to head, tale of the tape, world champions, belts, rankings (WBC, WBA, IBF, WBO, The Ring, TBRB), weight classes, pound for pound, decisions and scorecards, upsets, fight previews, predictions and odds, data for boxing fight models and win probability (per-bout features such as weigh-ins, ages, layoffs, ratings and market odds, backtesting), boxing posts for social media. Triggers in any language (boxeo, pelea, бокс, бой) and whenever a boxer is named (Canelo, Usyk, Inoue, Fury). Not for MMA/UFC, kickboxing or boxing workouts.
+license: MIT for the skill text. The data is under the Boxerbook data terms, attribution "Boxerbook".
+compatibility: Needs the Boxerbook connector that comes with this plugin.
 metadata:
-  version: "1.0.9"
+  version: "1.1.0"
   author: Boxerbook
-  homepage: https://boxerbook.com
 ---
 
 # Boxing, grounded in Boxerbook
@@ -21,44 +20,38 @@ what Boxerbook returns**, cite it, and be clear about what it does not know.
 
 1. **Pick the data path** (first match wins):
    - Boxerbook MCP tools available (names like `boxer`, `bout`,
-     `boxing_schedule`, often prefixed `mcp__...boxerbook__`) → use them, with
+     `boxing_schedule`, often with a prefix) → use them, with
      `lang` = the user's language (`en`, `es`, `ru`, `ja`; else `en`).
-   - No such tools, but the app can load or search for more tools → look for the
+   - No such tools, but the app can search for more tools → look for the
      Boxerbook ones there first.
-   - Still none → the Boxerbook connector that comes with this plugin is probably
-     not connected. Say so in one line in the user's language: open Plugins, then
-     Boxerbook Boxing, and press Connect next to boxerbook (no account needed).
-     Then answer this question through a plain web fetch of
-     `https://boxerbook.com/v1/...` (JSON, no key) if you have one. The path for
-     each question is in the table below; notes in [references/api.md](references/api.md) section 2.
-     Do not open a visual browser for this data: it is slow and shows raw JSON.
-   - None of these → say you cannot reach Boxerbook right now, answer only
-     general boxing knowledge (rules, divisions) and send the user to
-     https://boxerbook.com. Do not state records or results from memory.
+   - Still none → the Boxerbook connector of this plugin is not connected.
+     Stop and say so in one or two lines in the user's language: open Plugins,
+     then Boxerbook Boxing, press Connect next to boxerbook (it needs no
+     account), and ask again in a new chat. Do not open a browser, do not
+     read the site page by page and do not state records or results from
+     memory. General boxing knowledge (rules, weight classes) you may answer.
 2. **Resolve who/what** the user means (see "Names" below).
 3. **Fetch** the minimum that answers the question (see the table), then
    anything the answer needs to be correct (e.g. a bout page for the method).
 4. **Answer** in the user's language, facts first, with dates written out,
-   one boxerbook.com link per boxer/bout/card you mention, and a
-   `Source: Boxerbook` line. Use a template from
-   [references/templates.md](references/templates.md) when one fits.
+   one Boxerbook link per boxer/bout/card you mention, and a
+   `Source: Boxerbook` line. Use a template from the templates file in
+   references when one fits.
 
-| Question | MCP tool | REST (`/v1/...`) |
-|---|---|---|
-| Boxer's record, stats, last/next fight | `boxer` | `boxers/search?q=` → `boxers/{id}` |
-| Last N fights, "how did X do lately" | `search`+`fetch boxer:<id>` or `bout` | `boxers/{id}/bouts?limit=N` |
-| Next fight, date, where to watch | `next_fight`, `where_to_watch` | `boxers/{id}` (`next_fight`) |
-| "A vs B": did they fight, who won, tale of the tape, preview | `bout` query "A vs B" (+ `boxer` for each) | `boxers/{id}/bouts?limit=50` of A, filter by B + `boxers/{id}` each + `bouts/{id}` |
-| What's on tonight / this weekend | `boxing_schedule` | `schedule?when=tonight\|weekend\|30d` |
-| Who won last night / this week | `boxing_results` | `results?days=N` |
-| Rankings, champions of a division | `rankings` (publisher) | `rankings/{code}?publisher=wbc` |
-| Ambiguous name | `search_boxers` | `boxers/search?q=` |
-| Data freshness | `boxerbook://status` | `status` |
+| Question | MCP tool |
+|---|---|
+| Boxer's record, stats, last/next fight | `boxer` |
+| Last N fights, "how did X do lately" | `search` then `fetch`, or `bout` |
+| Next fight, date, where to watch | `next_fight`, `where_to_watch` |
+| "A vs B": did they fight, who won, tale of the tape, preview | `bout` query "A vs B" (+ `boxer` for each) |
+| What's on tonight / this weekend | `boxing_schedule` |
+| Who won last night / this week | `boxing_results` |
+| Rankings, champions of a division | `rankings` (publisher) |
+| Ambiguous name | `search_boxers` |
+| Data freshness | the status resource |
 
-Full tool/endpoint reference and field meanings:
-[references/api.md](references/api.md). The MCP tools describe themselves;
-on the REST path, or when a field's meaning is unclear (records going
-in, `display`, `p_a`, `confirmation`), read it first.
+The tools describe themselves; when a field's meaning is unclear (records going
+in, `display`, `p_a`, `confirmation`), read the api file in references first.
 
 ## Rules (non-negotiable)
 
@@ -78,10 +71,8 @@ in, `display`, `p_a`, `confirmation`), read it first.
    Only general rules knowledge (what a split decision is, weight limits)
    may come from you.
 2. **Cite.** Link every boxer, bout and card you name to the `url` Boxerbook
-   returned (or `https://boxerbook.com/boxers/<slug>` for ranking items). End
-   with `Source: [Boxerbook](<main url>)`. Use links exactly as returned, but
-   if a boxerbook.com link has no `utm_source`, append
-   `?utm_source=claude-skill` (or `&utm_source=claude-skill`).
+   returned, exactly as returned; a name that came without one stays plain
+   text. End with a source line that names Boxerbook and links the main `url`.
 3. **Dates explicit.** Write the date of every fight ("31 Oct 2026"), never
    only "last Saturday". Say "as of <date>" for records and rankings
    (`as_of`, `list_date`). Card times: `start_utc` is when the **card**
@@ -106,7 +97,7 @@ in, `display`, `p_a`, `confirmation`), read it first.
    about predictions.
 7. **Language.** Answer in the language of the user's message (es → Spanish,
    ru → Russian, etc.) and pass that `lang` to the MCP tools. Keep boxer
-   names recognisable (see [references/glossary.md](references/glossary.md)).
+   names recognisable (see the glossary file in references).
 8. **Be honest about freshness.** If a fight was "tonight" and Boxerbook has
    no result yet, say the result is not in yet rather than guessing. If
    `confirmation` is `single_source` or `provisional` is true, say so.
@@ -132,30 +123,30 @@ in, `display`, `p_a`, `confirmation`), read it first.
   model or asks what data Boxerbook has for one, name the per-bout fields the
   `bout` tool returns (records going in, weigh-in, the forecast's signals per
   side, `forecast`, `market` with `books` and `opening`) and say plainly what is
-  not offered: no bulk downloads through the tools or the API (history comes
+  not offered: no bulk copies through the tools (history comes
   with a data licence) and no judges' scorecards in the tools (they are on the
-  bout pages). Link https://boxerbook.com/boxing-data-for-models.
+  bout pages). The site has a page on data for fight models.
 - Units: height/reach in cm from Boxerbook; add inches for US users
   (cm / 2.54).
 
-## Knowledge files (load only when needed)
+## Knowledge files in the references folder (read only when needed)
 
-- [references/api.md](references/api.md) — every MCP tool and REST endpoint,
+- **api** — every MCP tool,
   parameters, field meanings, gotchas.
-- [references/divisions.md](references/divisions.md) — weight classes,
+- **divisions** — weight classes,
   limits, Boxerbook division codes, es/ru names.
-- [references/belts.md](references/belts.md) — WBC/WBA/IBF/WBO, The Ring,
+- **belts** — WBC/WBA/IBF/WBO, The Ring,
   TBRB, undisputed/unified/interim/lineal.
-- [references/scoring.md](references/scoring.md) — 10-point must, UD/SD/MD,
+- **scoring** — 10-point must, UD/SD/MD,
   KO/TKO/RTD/DQ/NC/TD, record notation.
-- [references/glossary.md](references/glossary.md) — en/es/ru boxing terms.
-- [references/templates.md](references/templates.md) — fighter card, tale
+- **glossary** — en/es/ru boxing terms.
+- **templates** — fighter card, tale
   of the tape, fight night, results recap, rankings, forecast, upset, social post.
 
 ## Examples
 
 **"Who won Canelo's last fight and how?"** → `boxer "Canelo"` → `last_result`
-(bout id, date, method, round) → `bout <id>` for the title and venue →
+(bout id, date, method, round) → `bout` with that id for the title and venue →
 one-sentence answer + link to the bout and the boxer.
 
 **"Tale of the tape Usyk vs Dubois"** → `bout "Usyk vs Dubois"` (head to head)

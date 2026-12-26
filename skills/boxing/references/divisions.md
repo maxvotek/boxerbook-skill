@@ -70,5 +70,5 @@ both used for heavyweight; "первый тяжёлый" is cruiserweight.
   report what the sources say for that bout rather than assuming.
 - "Pound for pound" (P4P) ignores weight: a ranking of the best boxers
   regardless of division (The Ring and TBRB publish lists). Boxerbook's
-  rating is per division; for P4P compare `rating.mu` across divisions only as
+  rating is per division; for P4P compare the rating value mu across divisions only as
   a rough guide and say so.

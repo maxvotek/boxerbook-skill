@@ -1,21 +1,12 @@
-# Boxerbook data access: MCP tools and REST API
+# Boxerbook data access: the MCP tools
 
-Two doors to the same data. Use the MCP tools when they are connected (tool
-names boxing_schedule, boxer, bout … possibly with a prefix). Otherwise use the REST API by fetching
-the URLs directly.
+Contents: 1. The server and its tools. 2. Fields and how to read them. 3. Gotchas.
 
-## Contents
-1. MCP server (tools, arguments, what each answers)
-2. REST API
-3. Fields and how to read them
-4. Gotchas
+## 1. The server and its tools
 
-## 1. MCP server
-
-Endpoint https://mcp.boxerbook.com/mcp (also https://boxerbook.com/mcp),
-Streamable HTTP, stateless, no auth, 300 calls/min per IP. Every tool takes
-lang (en, es, ru, ja): pass the language of the user so the
-boxerbook.com links in the answer are localized. Every answer carries cite (a ready markdown link) and url.
+Read-only, no account, 300 calls a minute per address. Every tool takes
+lang (en, es, ru, ja): pass the language of the user so the links in the answer are localized.
+Every answer carries cite (a ready source line) and url.
 
 | Tool | Arguments | Use it for |
 |---|---|---|
@@ -34,18 +25,9 @@ Paging: schedule and results return at most 60 bouts, whole days first. When
 next_arguments is present, call again with those arguments for the rest.
 
 Fight history: the MCP boxer card has only last_result; for the last N
-fights use bout with "A vs B", search then fetch on the boxer, or the REST
-list of a boxer's bouts.
+fights use bout with "A vs B", or search and then fetch on the boxer.
 
-## 2. REST API
-
-The table in the skill's workflow names the path for each question; all paths sit under https://boxerbook.com/v1/ and need no key.
-Links in REST answers are English, and there is no lookup by "A vs B": find both boxers, read the bouts of the first
-(newest first) and keep those against the second. No common bout means they never fought: give both records and last fights.
-When the service answers that it is busy (status 429), wait as long as it says and try once more, then tell the user
-Boxerbook is busy; never fill the gap from memory. Every endpoint and field: https://boxerbook.com/developers
-
-## 3. Fields and how to read them
+## 2. Fields and how to read them
 
 - record on a boxer card: wins, losses, draws and knockouts: the current pro record. On a bout
   (the record of a side, record, opponent_record) it is the W-L-D **going into** that
@@ -84,11 +66,11 @@ Boxerbook is busy; never fill the gap from memory. Every endpoint and field: htt
   weight, camp, layoff, background) with a quote and a timestamped YouTube link.
 - sources: where the result/listing came from (commissions, sanctioning
   bodies, broadcasters, press). Mention them for disputed or fresh results.
-- division codes: see divisions.md (other: not classified).
+- division codes: see the divisions file (other: not classified).
 - country: ISO 3166-1 alpha-2.
 - as_of: when the answer was generated (UTC). Use it for "as of" lines.
 
-## 4. Gotchas
+## 3. Gotchas
 
 - Name search is fuzzy and ranks by prominence: "Smith" returns Sugar Ray
   Robinson (born Walker Smith Jr.) first. When the user gives a common name or
@@ -97,9 +79,9 @@ Boxerbook is busy; never fill the gap from memory. Every endpoint and field: htt
   so are many "Jose Lopez"). Disambiguate by country, division, record, years.
 - A boxer missing from Boxerbook is not proof they do not exist: say Boxerbook
   has no match and suggest a spelling, never fabricate a card.
-- Rankings: in publisher lists position 0 is the champion; the Boxerbook rating list starts at 1. Ranking items carry a slug: link the boxer page on boxerbook.com under that slug. Publisher lists have a list_date;
+- Rankings: in publisher lists position 0 is the champion; the Boxerbook rating list starts at 1. Publisher lists have a list_date;
   quote it. TBRB and The Ring rank one champion per division; the four
-  sanctioning bodies each have their own champion (see belts.md).
+  sanctioning bodies each have their own champion (see the belts file).
 - The today window keeps last night's cards that started under 6 hours ago.
 - Schedule windows: weekend: Fri–Sun, 30d: next 30 days (largest).
 - Small-hall cards list many debutants with an empty record; lead with
