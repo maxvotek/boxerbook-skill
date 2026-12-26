@@ -1,8 +1,7 @@
 # Boxerbook data access: MCP tools and REST API
 
 Two doors to the same data. Use the MCP tools when they are connected (tool
-names `boxing_schedule`, `boxer`, `bout` … possibly prefixed, e.g.
-`mcp__plugin_boxing_boxerbook__boxer`). Otherwise use the REST API by fetching
+names `boxing_schedule`, `boxer`, `bout` … possibly with a prefix). Otherwise use the REST API by fetching
 the URLs directly.
 
 ## Contents
@@ -23,15 +22,15 @@ boxerbook.com links in the answer are localized (`/es/boxeadores/...`,
 | Tool | Arguments | Use it for |
 |---|---|---|
 | `search` | `query` (a boxer, "A vs B", a division) | anything, when unsure which tool; returns document ids + urls |
-| `fetch` | `id` = `boxer:<id>`, `bout:<id>`, `event:<id>`, `rankings:<DIV>` | the full document behind a search hit, as Markdown |
+| `fetch` | `id` = boxer:ID, bout:ID, event:ID, rankings:DIVISION | the full document behind a search hit, as Markdown |
 | `search_boxers` | `q` | name ambiguity: up to 20 boxers sharing a name/spelling, with country, division, record |
 | `boxer` | `query` (name, slug or id) | a boxer's card: record (W-L-D, KOs), division, stance, height, reach, birth year, nickname, next fight, last result, rating, record as favourite/underdog; `other_matches` when the name is shared |
 | `next_fight` | `query` | the next scheduled bout (date, start_utc, opponent, venue, broadcasters, forecast, market); `null` + `last_result` when none |
 | `bout` | `id`, or `query` "Surname vs Surname" | one bout in full: records going in, result (winner, method, round, time), venue, card, broadcasters, sources, weigh-in, fight-week notes, forecast + signals, market. By names: their scheduled bout else their latest, plus `head_to_head` (all meetings, or "never fought" with both records and last fights) |
-| `boxing_schedule` | `when` = `today` \| `tonight` \| `weekend` \| `30d`; `country` (ISO-2); `division`; `from_date`, `skip` (paging) | "what boxing is on", fight night, cards with start times and broadcasters |
+| `boxing_schedule` | `when` = `today` or `tonight` or `weekend` or `30d`; `country` (ISO-2); `division`; `from_date`, `skip` (paging) | "what boxing is on", fight night, cards with start times and broadcasters |
 | `boxing_results` | `days` 1–14 (default 2 = last night + today); `country`; `division`; `before_date`, `skip` | "who won last night", results this weekend |
-| `rankings` | `division` (code or name); `publisher` = `boxerbook` (default) \| `wbc` \| `wba` \| `ibf` \| `wbo` \| `ring` \| `tbrb` | top 15 of a division |
-| `where_to_watch` | `bout_id` \| `event_id` \| `platform` ("DAZN") | broadcasters by region; what is on a platform |
+| `rankings` | `division` (code or name); `publisher` = `boxerbook` (default) or `wbc` or `wba` or `ibf` or `wbo` or `ring` or `tbrb` | top 15 of a division |
+| `where_to_watch` | `bout_id` or `event_id` or `platform` ("DAZN") | broadcasters by region; what is on a platform |
 
 Prompts on the server: `fight_night_guide`, `boxer_briefing`, `weekend_results`.
 Resources: `boxerbook://schedule/today`, `boxerbook://results/last-night`,
@@ -41,25 +40,25 @@ Paging: schedule and results return at most 60 bouts, whole days first. When
 `next_arguments` is present, call again with those arguments for the rest.
 
 Fight history: the MCP `boxer` card has only `last_result`; for the last N
-fights use `bout` with "A vs B", `search`+`fetch` on `boxer:<id>`, or the REST
-`/v1/boxers/{id}/bouts` endpoint.
+fights use `bout` with "A vs B", `search`+`fetch` on boxer:ID, or the REST
+/v1/boxers/ID/bouts endpoint.
 
 ## 2. REST API
 
-Host `https://boxerbook.com` (all paths below start with `/v1`), free, no key, CORS open (`*`), rate limited
-per IP (429 + `Retry-After`). OpenAPI 3.1: `https://boxerbook.com/v1/openapi.json`.
-Errors are RFC 7807 problems: `{"type","title","status","detail"}`.
+Host `https://boxerbook.com` (all paths below start with `/v1`), free, no key, rate limited
+per IP (status 429 says how long to wait). OpenAPI 3.1: `https://boxerbook.com/v1/openapi.json`.
+Errors are RFC 7807 problems with a type, title, status and detail.
 
 | Endpoint | Parameters | Returns |
 |---|---|---|
 | `/v1/boxers/search` | `q` (2–80 chars) | `results[]`: id, slug, name, country, division, record, url (max 20, best first) |
-| `/v1/boxers/{id}` | id or slug | boxer card (see fields) |
-| `/v1/boxers/{id}/bouts` | `limit` 1–50 (20), `offset` 0–1000 | `total`, `bouts[]` newest first: date, status, opponent, result W/L/D/NC, method, round, time, scheduled_rounds, title_text, exhibition, record and opponent_record going in, url |
-| `/v1/bouts/{id}` | bout id | full bout incl. sources, weighin, fight_week, forecast, market (+opening line), signals |
-| `/v1/events/{id}` | event id | a card with its bouts and broadcasters |
-| `/v1/schedule` | `when` today\|tonight\|weekend\|30d, `country`, `division` | `events[]` with `bouts[]` |
+| /v1/boxers/ID | id or slug | boxer card (see fields) |
+| /v1/boxers/ID/bouts | `limit` 1–50 (20), `offset` 0–1000 | `total`, `bouts[]` newest first: date, status, opponent, result W/L/D/NC, method, round, time, scheduled_rounds, title_text, exhibition, record and opponent_record going in, url |
+| /v1/bouts/ID | bout id | full bout incl. sources, weighin, fight_week, forecast, market (+opening line), signals |
+| /v1/events/ID | event id | a card with its bouts and broadcasters |
+| `/v1/schedule` | `when` today, tonight, weekend, 30d, `country`, `division` | `events[]` with `bouts[]` |
 | `/v1/results` | `days` 1–14, `country`, `division` | `bouts[]` newest first with winner, method, round, sources |
-| `/v1/rankings/{division}` | `publisher` boxerbook\|wbc\|wba\|ibf\|wbo\|ring\|tbrb | `list_date`, `items[]`: position (publisher lists: 0 = titleholder, absent when vacant), name, id, slug, champion_flag (`champion`, `super`, `regular`, `interim`), record (when present), mu/rd (Boxerbook rating list); no url per item: build `https://boxerbook.com/boxers/<slug>` |
+| /v1/rankings/DIVISION | `publisher` boxerbook, wbc, wba, ibf, wbo, ring, tbrb | `list_date`, `items[]`: position (publisher lists: 0 = titleholder, absent when vacant), name, id, slug, champion_flag (`champion`, `super`, `regular`, `interim`), record (when present), mu/rd (Boxerbook rating list); no url per item: build https://boxerbook.com/boxers/SLUG |
 | `/v1/status` | – | data freshness: last rating run, number of bouts and boxers |
 
 The REST API has no "A vs B" lookup and no `lang`: links are English. For head
@@ -67,35 +66,35 @@ to head, follow the recipe in section 3.
 
 ## 3. REST recipes (no MCP)
 
-Fetch `https://boxerbook.com` + the path. On 429, wait `Retry-After` seconds
+Fetch `https://boxerbook.com` + the path. On 429, wait the stated number of seconds
 once, then tell the user Boxerbook is busy; never fill the gap from memory.
 
-- **A boxer by name:** `/v1/boxers/search?q=<name>` → take the best hit's `id`
+- **A boxer by name:** /v1/boxers/search?q=NAME → take the best hit's `id`
   (several plausible hits = a shared name: ask, or name the options) →
-  `/v1/boxers/{id}` (record, `next_fight`, `last_result`, rating).
-- **Last N fights:** `/v1/boxers/{id}/bouts?limit=N` (newest first).
+  /v1/boxers/ID (record, `next_fight`, `last_result`, rating).
+- **Last N fights:** /v1/boxers/ID/bouts?limit=N (newest first).
 - **Next fight and where to watch:** `next_fight` on the boxer card →
-  `/v1/bouts/{id}` for broadcasters, weigh-in, forecast.
+  /v1/bouts/ID for broadcasters, weigh-in, forecast.
 - **Head to head "A vs B":** resolve both ids, fetch
-  `/v1/boxers/{A}/bouts?limit=50` and keep the bouts whose `opponent.id` is B
+  /v1/boxers/ID-of-A/bouts?limit=50 and keep the bouts whose `opponent.id` is B
   (none = they never fought: give both records and last fights), then
-  `/v1/bouts/{id}` for the meeting(s).
-- **Tonight / this weekend:** `/v1/schedule?when=tonight` (or `weekend`, `30d`;
-  add `country=GB`, `division=hea`).
-- **Who won:** `/v1/results?days=2` (last night + today; up to 14).
-- **Rankings:** `/v1/rankings/{division}?publisher=wbc`.
-- **A card:** `/v1/events/{id}`. **Freshness:** `/v1/status`.
+  /v1/bouts/ID for the meeting(s).
+- **Tonight / this weekend:** /v1/schedule?when=tonight (or `weekend`, `30d`;
+  add country=GB, division=hea).
+- **Who won:** /v1/results?days=2 (last night + today; up to 14).
+- **Rankings:** /v1/rankings/DIVISION?publisher=wbc.
+- **A card:** /v1/events/ID. **Freshness:** `/v1/status`.
 
 Cite the `url` of each answer as given; `as_of` says when it was built.
 
 ## 4. Fields and how to read them
 
-- `record` on a boxer card: `{w, l, d, ko}` = the current pro record. On a bout
+- `record` on a boxer card: wins, losses, draws and knockouts: the current pro record. On a bout
   (`a.record`, `record`, `opponent_record`) it is the W-L-D **going into** that
   bout, not today's record. `record: null` = unknown (often a debutant or an
   unlisted boxer), never "0-0".
 - `record_source`: `bouts` (counted from Boxerbook's bout list) or `wikidata`.
-  `bouts_without_result` > 0 means some completed bouts lack a result yet:
+  `bouts_without_result` above 0 means some completed bouts lack a result yet:
   say the record may be incomplete.
 - `winner`: `a` | `b` | `draw` | `nc` (no contest). `result` on a boxer's
   bouts list: `W` | `L` | `D` | `NC` from that boxer's side.
@@ -140,10 +139,10 @@ Cite the `url` of each answer as given; `as_of` says when it was built.
   so are many "Jose Lopez"). Disambiguate by country, division, record, years.
 - A boxer missing from Boxerbook is not proof they do not exist: say Boxerbook
   has no match and suggest a spelling, never fabricate a card.
-- Rankings: in publisher lists `position: 0` is the champion; the Boxerbook rating list starts at 1. Ranking items carry a `slug`: link `https://boxerbook.com/boxers/<slug>`. Publisher lists have a `list_date`;
+- Rankings: in publisher lists `position: 0` is the champion; the Boxerbook rating list starts at 1. Ranking items carry a `slug`: link https://boxerbook.com/boxers/SLUG. Publisher lists have a `list_date`;
   quote it. TBRB and The Ring rank one champion per division; the four
   sanctioning bodies each have their own champion (see `belts.md`).
-- `when=today` keeps last night's cards that started under 6 hours ago.
+- when=today keeps last night's cards that started under 6 hours ago.
 - Schedule windows: `weekend` = Fri–Sun, `30d` = next 30 days (largest).
 - Small-hall cards list many debutants with `record: null`; lead with
   title fights and main events.
